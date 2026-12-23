@@ -1,0 +1,147 @@
+{
+  "title": "Keystone",
+  "words": "Habit architect",
+  "what": [
+    "Keystone turns a goal such as “read before bed” or “stop scrolling at night” into one if-then plan, then changes that plan from your daily check-ins.",
+    "It is for anyone who starts habits and loses them. When you miss days it does not just count them. It works out the most likely reason, changes one thing, and checks whether that helped. It shows its reasoning at every step."
+  ],
+  "use": [
+    "Type what you want to do, or stop doing, and choose the action.",
+    "Mark the fixed moments in your day and what usually goes wrong.",
+    "Read the plan, change anything you disagree with, and rehearse it once.",
+    "Check in each day with a couple of taps. Accept or refuse the changes it suggests.",
+    "Watch the arch. When the keystone goes in, the habit should stand without support. To see it all quickly, open the Demo."
+  ],
+  "built": [
+    "It is a rule engine with no AI model in it. A goal reader matches your words to a library of 36 habits to build and 16 to replace. A planner scores each moment in your day on seven factors and picks a size you have about an 80% chance of managing.",
+    "How automatic the habit is cannot be seen directly, so the engine keeps 61 possible learning speeds for you at once and shifts belief between them as you check in and answer four weekly questions.",
+    "When days start failing it weighs nine possible causes against what you reported, scores up to twelve changes by how well they fit, and proposes one. Later it compares before and after, allowing for the fact that bad patches often end by themselves.",
+    "To test it I wrote made-up people with hidden reasons for failing and ran 300 of them for 12 weeks. In weeks 5 to 12 they did the habit 74% of the time with the engine, 70% with random changes and 63% with a fixed plan. These people follow my own assumptions, so that checks the logic, not real life.",
+    "The arch is a chart. Its 25 stones follow the habit curve, so early days lay stones quickly and later ones slowly. The timber underneath is the supports in use."
+  ],
+  "stack": [
+    {
+      "name": "JavaScript modules",
+      "why": "the engine is plain functions with no dependencies, so it can be tested without a browser"
+    },
+    {
+      "name": "SVG",
+      "why": "draws the arch and the charts"
+    },
+    {
+      "name": "localStorage",
+      "why": "keeps your plan in your own browser"
+    },
+    {
+      "name": "esbuild",
+      "why": "packs the app and its fonts into one file that also works offline"
+    },
+    {
+      "name": "Node test runner and Playwright",
+      "why": "test the rules and drive the real page through eight weeks of check-ins"
+    },
+    {
+      "name": "GitHub Pages",
+      "why": "hosts it"
+    }
+  ],
+  "research": [
+    {
+      "text": "Across 94 tests, deciding “if this happens, then I will do that” improved goal attainment by a medium-to-large amount (d = 0.65). In Keystone: Every plan is written as one if-then sentence.",
+      "source": "Gollwitzer & Sheeran, 2006, Implementation intentions and goal achievement",
+      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+    },
+    {
+      "text": "Effects ranged from d = 0.27 to 0.66. Plans did better in a strict if-then form, when people cared about the goal, and when the plan was rehearsed. In Keystone: Keeps the strict wording, asks you to rehearse the plan, and prompts a rethink when you stop wanting it.",
+      "source": "Sheeran, Listrom & Gollwitzer, 2025, The when and how of planning: 642 tests",
+      "url": "https://doi.org/10.1080/10463283.2024.2334563"
+    },
+    {
+      "text": "In 96 people, automaticity rose fast and then levelled off. It took about 66 days on average, from 18 to a projected 254. One missed day made little difference. Exercise took about 1.5 times as long. In Keystone: Sets the shape of the arch, the starting guess for your speed, and why one miss costs almost nothing.",
+      "source": "Lally et al., 2010, How are habits formed",
+      "url": "https://doi.org/10.1002/ejsp.674"
+    },
+    {
+      "text": "In 20 studies, medians were 59 to 66 days, means 106 to 154, and individuals ran from 4 to 335 days. Morning practice, choosing the habit yourself and enjoying it went with stronger habits. In Keystone: Keeps the forecast wide, gives mornings a small edge, and always lets you choose the action.",
+      "source": "Singh et al., 2024, Time to Form a Habit: systematic review",
+      "url": "https://doi.org/10.3390/healthcare12232488"
+    },
+    {
+      "text": "With 192 adults over 84 days, tying a habit to a routine or to a clock time worked equally well. Repeating the plan mattered most. The median time was 59 days. In Keystone: Accepts either kind of cue and puts most weight on how reliably the cue happens.",
+      "source": "Keller et al., 2021, Routine-based versus time-based cues",
+      "url": "https://doi.org/10.1111/bjhp.12504"
+    },
+    {
+      "text": "People who flossed after brushing tended to build a stronger habit than those who flossed before. In Keystone: Attaches new habits to the end of an existing one.",
+      "source": "Judah, Gardner & Aunger, 2013, Forming a flossing habit",
+      "url": "https://doi.org/10.1111/j.2044-8287.2012.02086.x"
+    },
+    {
+      "text": "When students moved university, habits survived only where the setting stayed similar. In Keystone: Charges a cost for moving your cue, which grows as the habit does. For habits you want to lose, it changes the setting on purpose.",
+      "source": "Wood, Tam & Guerrero Witt, 2005, Changing circumstances, disrupting habits",
+      "url": "https://doi.org/10.1037/0022-3514.88.6.918"
+    },
+    {
+      "text": "Across five studies, people with drained willpower fell back on their strong habits, good and bad. In Keystone: Treats tiredness as a planning problem, with a smaller version ready for those days.",
+      "source": "Neal, Wood & Drolet, 2013, How do people adhere to goals when willpower is low?",
+      "url": "https://doi.org/10.1037/a0032626"
+    },
+    {
+      "text": "Plans in the form “if X, then I will not do Y” backfired and strengthened the habit, most of all when it was strong. Replacement plans did not. In Keystone: Refuses to write a plan with “not” in it. Every habit you drop gets a replacement.",
+      "source": "Adriaanse et al., 2011, Planning what not to eat",
+      "url": "https://doi.org/10.1177/0146167210390523"
+    },
+    {
+      "text": "If-then plans reduced smoking for people with weak or moderate habits, but not for those with strong ones. In Keystone: When a habit is strong, it changes your surroundings from day one and does not rely on the plan alone.",
+      "source": "Webb, Sheeran & Luszczynska, 2009, Planning to break unwanted habits",
+      "url": "https://doi.org/10.1348/014466608X370591"
+    },
+    {
+      "text": "In 138 studies with 19,951 people, prompting progress tracking improved attainment (d = 0.40), more so when it was written down. In Keystone: One check-in a day, kept to a few taps.",
+      "source": "Harkin et al., 2016, Does monitoring goal progress promote goal attainment?",
+      "url": "https://doi.org/10.1037/bul0000025"
+    },
+    {
+      "text": "Detailed plans helped with one goal, and the benefit mostly vanished with several. In Keystone: Starts you on one habit and suggests a second only once the first is steady.",
+      "source": "Dalton & Spiller, 2012, Too much of a good thing",
+      "url": "https://doi.org/10.1086/664500"
+    },
+    {
+      "text": "Step-counters given a tough goal plus two emergency skips a week bounced back the day after a miss 55% of the time, against 37% with no skips. In Keystone: Gives you two skips a week. A skip never counts as a miss.",
+      "source": "Sharif & Shu, 2019, Nudging persistence after failure through emergency reserves",
+      "url": "https://doi.org/10.1016/j.obhdp.2019.01.004"
+    },
+    {
+      "text": "Among 53 programmes tried on more than 60,000 gym members, the best one paid a tiny bonus for coming back after a missed workout, and raised visits by 27%. In Keystone: Marks the repetition after a miss as the one that matters most.",
+      "source": "Milkman et al., 2021, Megastudies improve the impact of applied behavioural science",
+      "url": "https://doi.org/10.1038/s41586-021-04128-4"
+    },
+    {
+      "text": "Among 2,508 employees, those paid to exercise at any time kept going better than those paid for one fixed window. In Keystone: Adds a second-chance moment later in the day, so missing the cue does not end the day.",
+      "source": "Beshears et al., 2021, Creating exercise habits using incentives",
+      "url": "https://doi.org/10.1287/mnsc.2020.3706"
+    },
+    {
+      "text": "Keeping page-turner audiobooks at the gym raised early visits by 51%. The effect faded over the weeks. In Keystone: Offers a pairing when wanting it is the problem, then plans to take it away.",
+      "source": "Milkman, Minson & Volpp, 2014, Holding the Hunger Games hostage at the gym",
+      "url": "https://doi.org/10.1287/mnsc.2013.1784"
+    },
+    {
+      "text": "In 21 studies, picturing the obstacle and planning for it had a small-to-medium effect (g = 0.34). In Keystone: Asks what will get in the way and writes a second if-then plan for it.",
+      "source": "Wang, Wang & Gai, 2021, Mental contrasting with implementation intentions: meta-analysis",
+      "url": "https://doi.org/10.3389/fpsyg.2021.565202"
+    },
+    {
+      "text": "Four short questions track how automatic a behaviour feels. In Keystone: Asked weekly to correct the engine’s estimate of you. Questions used under CC BY 2.0.",
+      "source": "Gardner et al., 2012, Self-Report Behavioural Automaticity Index",
+      "url": "https://doi.org/10.1186/1479-5868-9-102"
+    }
+  ],
+  "limits": [
+    "It has not been tested with real people in a trial.",
+    "Some numbers, such as how much progress survives a change of cue, are estimates. They are listed on the Evidence page.",
+    "It sends no notifications. You can add the plan to your calendar.",
+    "Data lives in one browser. Moving to another device means downloading a backup and restoring it.",
+    "It is a planning tool, not treatment for addiction or mental illness."
+  ]
+}
