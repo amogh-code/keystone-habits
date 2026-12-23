@@ -5,4 +5,4 @@ const font = (family, pkg, w) => `@font-face{font-family:"${family}";font-weight
 const css = [font('Marcellus', 'marcellus', 400), ...[400, 500, 700].map(w => font('Alegreya Sans', 'alegreya-sans', w)), (await build({ entryPoints: ['src/ui/style.css'], minify: true, write: false })).outputFiles[0].text].join('');
 const sign = readFileSync('src/signature.js', 'utf8').replace(/^\/\*[\s\S]*?\*\/\n/, ''); // the marks every project shares, copied from the home page repo
 const html = readFileSync('src/index.html', 'utf8').replace('/*CSS*/', () => css).replace('/*SIGN*/', () => sign).replace('/*JS*/', () => js);
-mkdirSync('docs', { recursive: true }); writeFileSync('docs/index.html', html); writeFileSync('docs/.nojekyll', ''); console.log('docs/index.html', Math.round(html.length / 1024) + ' KB');
+mkdirSync('docs', { recursive: true }); writeFileSync('docs/play.html', html); writeFileSync('docs/.nojekyll', ''); console.log('docs/play.html', Math.round(html.length / 1024) + ' KB');

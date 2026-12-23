@@ -1,7 +1,7 @@
 // Plays the built page like a person would. node test/browser.mjs [lessons|cases|plan|timber] [desk|phone]; everything when left out.
 import { chromium } from 'playwright'; import assert from 'node:assert/strict'; import { mkdirSync } from 'node:fs';
 const OUT = process.env.SHOTS || ''; if (OUT) mkdirSync(OUT, { recursive: true });
-const base = new URL('../docs/index.html', import.meta.url).href, b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), errs = []; let n = 0;
+const base = new URL('../docs/play.html', import.meta.url).href, b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), errs = []; let n = 0;
 const ok = (name, v) => { assert.ok(v, name); n++; console.log('ok', name); };
 const SIZE = { desk: { viewport: { width: 1360, height: 850 } }, phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, colorScheme: 'dark' } };
 async function visit(size, tag, fn) {

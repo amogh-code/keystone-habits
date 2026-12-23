@@ -25,11 +25,11 @@ It has not been tested with real people. On 300 made-up people over 12 weeks, th
 
 ## Run it
 
-`docs/index.html` is the whole app in one file. Open it, online or offline.
+`docs/play.html` is the whole app in one file. Open it, online or offline.
 
 ```
 npm install
-npm run build                      # writes docs/index.html
+npm run build                      # writes docs/play.html
 npm test                           # engine, goal reading, and the claims the games make
 npx playwright install chromium && npm run test:browser
 node test/simulate.mjs engine      # or random, or static
@@ -40,3 +40,7 @@ node test/simulate.mjs engine      # or random, or static
 Code under the MIT licence. Fonts: Marcellus and Alegreya Sans, SIL Open Font License. The four questions on the plan page are from the Self-Report Behavioural Automaticity Index (Gardner et al., 2012), CC BY 2.0.
 
 Keystone is for learning, not treatment.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.
