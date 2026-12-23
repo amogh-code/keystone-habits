@@ -1,36 +1,58 @@
 {
   "title": "Keystone",
-  "words": "Habit architect",
+  "words": "Habit playground",
   "what": [
-    "Keystone turns a goal such as “read before bed” or “stop scrolling at night” into one if-then plan, then changes that plan from your daily check-ins.",
-    "It is for anyone who starts habits and loses them. When you miss days it does not just count them. It works out the most likely reason, changes one thing, and checks whether that helped. It shows its reasoning at every step."
+    "A place to learn how habits work by playing with them. Six short games, then a casebook of people whose habits keep failing, each for a hidden reason.",
+    "It is not a tracker, and there is nothing to come back to every day. It takes about half an hour, and you leave with one plan of your own. Almost everything is drawn, so there is very little to read."
+  ],
+  "pictures": [
+    {
+      "src": "shots/timber.png",
+      "say": "Pull out the timber"
+    },
+    {
+      "src": "shots/hook.png",
+      "say": "Find the hook"
+    },
+    {
+      "src": "shots/stone.png",
+      "say": "Pick a stone"
+    },
+    {
+      "src": "shots/casebook.png",
+      "say": "Six people to rescue"
+    },
+    {
+      "src": "shots/verdict.png",
+      "say": "You against the engine"
+    }
   ],
   "use": [
-    "Type what you want to do, or stop doing, and choose the action.",
-    "Mark the fixed moments in your day and what usually goes wrong.",
-    "Read the plan, change anything you disagree with, and rehearse it once.",
-    "Check in each day with a couple of taps. Accept or refuse the changes it suggests.",
-    "Watch the arch. When the keystone goes in, the habit should stand without support. To see it all quickly, open the Demo."
+    "Pull out the timber and watch the arch fall.",
+    "Play six games. Each one lays a stone.",
+    "Rescue three people. Watch a habit fail, say what is really going on, and make five changes against the engine.",
+    "Pull out the timber again.",
+    "Take one plan of your own away, on paper or in your calendar."
   ],
   "built": [
-    "It is a rule engine with no AI model in it. A goal reader matches your words to a library of 36 habits to build and 16 to replace. A planner scores each moment in your day on seven factors and picks a size you have about an 80% chance of managing.",
-    "How automatic the habit is cannot be seen directly, so the engine keeps 61 possible learning speeds for you at once and shifts belief between them as you check in and answer four weekly questions.",
-    "When days start failing it weighs nine possible causes against what you reported, scores up to twelve changes by how well they fit, and proposes one. Later it compares before and after, allowing for the fact that bad patches often end by themselves.",
-    "To test it I wrote made-up people with hidden reasons for failing and ran 300 of them for 12 weeks. In weeks 5 to 12 they did the habit 74% of the time with the engine, 70% with random changes and 63% with a fixed plan. These people follow my own assumptions, so that checks the logic, not real life.",
-    "The arch is a chart. Its 25 stones follow the habit curve, so early days lay stones quickly and later ones slowly. The timber underneath is the supports in use."
+    "Underneath is a rule engine with no AI model in it. It weighs possible causes for missed days, scores up to twelve changes by how well they fit, and picks one, or decides to wait.",
+    "The people in the casebook are simulated. Each has hidden reasons for failing, and every choice you make is replayed on 30 runs of luck, the same runs the engine gets, so nobody wins by chance.",
+    "The first game measures your reaction times while you learn four buttons, then swaps two of them. It is a two-minute version of a published experiment on habits in the hands.",
+    "To check the engine I ran 300 made-up people for 12 weeks. In weeks 5 to 12 they did the habit 76% of the time with the engine, 72% with random changes and 64% with a plan that never changed. They follow my own assumptions, so that tests the logic, not real life.",
+    "Every icon, face and chart is drawn in code. The arch is a chart too: its 25 stones follow the published habit curve."
   ],
   "stack": [
     {
       "name": "JavaScript modules",
-      "why": "the engine is plain functions with no dependencies, so it can be tested without a browser"
+      "why": "the engine is plain functions, so it can be tested without a browser"
     },
     {
       "name": "SVG",
-      "why": "draws the arch and the charts"
+      "why": "draws the arch, the faces, the icons and the charts"
     },
     {
       "name": "localStorage",
-      "why": "keeps your plan in your own browser"
+      "why": "remembers finished lessons in your own browser"
     },
     {
       "name": "esbuild",
@@ -38,7 +60,7 @@
     },
     {
       "name": "Node test runner and Playwright",
-      "why": "test the rules and drive the real page through eight weeks of check-ins"
+      "why": "test the rules and play every game on a desktop and a phone screen"
     },
     {
       "name": "GitHub Pages",
@@ -52,12 +74,12 @@
       "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
     },
     {
-      "text": "Effects ranged from d = 0.27 to 0.66. Plans did better in a strict if-then form, when people cared about the goal, and when the plan was rehearsed. In Keystone: Keeps the strict wording, asks you to rehearse the plan, and prompts a rethink when you stop wanting it.",
+      "text": "Effects ranged from d = 0.27 to 0.66. Plans did better in a strict if-then form, when people cared about the goal, and when the plan was rehearsed. In Keystone: Your plan keeps the strict wording and asks you to rehearse it three times.",
       "source": "Sheeran, Listrom & Gollwitzer, 2025, The when and how of planning: 642 tests",
       "url": "https://doi.org/10.1080/10463283.2024.2334563"
     },
     {
-      "text": "In 96 people, automaticity rose fast and then levelled off. It took about 66 days on average, from 18 to a projected 254. One missed day made little difference. Exercise took about 1.5 times as long. In Keystone: Sets the shape of the arch, the starting guess for your speed, and why one miss costs almost nothing.",
+      "text": "In 96 people, automaticity rose fast and then levelled off. It took about 66 days on average, from 18 to a projected 254. One missed day made little difference. Exercise took about 1.5 times as long. In Keystone: Lesson two is this curve, and lesson three is its finding about missed days. It also drives every made-up person here.",
       "source": "Lally et al., 2010, How are habits formed",
       "url": "https://doi.org/10.1002/ejsp.674"
     },
@@ -77,7 +99,7 @@
       "url": "https://doi.org/10.1111/j.2044-8287.2012.02086.x"
     },
     {
-      "text": "When students moved university, habits survived only where the setting stayed similar. In Keystone: Charges a cost for moving your cue, which grows as the habit does. For habits you want to lose, it changes the setting on purpose.",
+      "text": "When students moved university, habits survived only where the setting stayed similar. In Keystone: In the casebook, moving a habit to a new moment costs some of the progress made so far.",
       "source": "Wood, Tam & Guerrero Witt, 2005, Changing circumstances, disrupting habits",
       "url": "https://doi.org/10.1037/0022-3514.88.6.918"
     },
@@ -87,7 +109,7 @@
       "url": "https://doi.org/10.1037/a0032626"
     },
     {
-      "text": "Plans in the form “if X, then I will not do Y” backfired and strengthened the habit, most of all when it was strong. Replacement plans did not. In Keystone: Refuses to write a plan with “not” in it. Every habit you drop gets a replacement.",
+      "text": "Plans in the form “if X, then I will not do Y” backfired and strengthened the habit, most of all when it was strong. Replacement plans did not. In Keystone: Lesson six. The planner also refuses to write a plan with “not” in it.",
       "source": "Adriaanse et al., 2011, Planning what not to eat",
       "url": "https://doi.org/10.1177/0146167210390523"
     },
@@ -97,32 +119,32 @@
       "url": "https://doi.org/10.1348/014466608X370591"
     },
     {
-      "text": "In 138 studies with 19,951 people, prompting progress tracking improved attainment (d = 0.40), more so when it was written down. In Keystone: One check-in a day, kept to a few taps.",
+      "text": "In 138 studies with 19,951 people, prompting progress tracking improved attainment (d = 0.40), more so when it was written down. In Keystone: Your plan suggests ticking off days on paper for the first month. This site does not track you.",
       "source": "Harkin et al., 2016, Does monitoring goal progress promote goal attainment?",
       "url": "https://doi.org/10.1037/bul0000025"
     },
     {
-      "text": "Detailed plans helped with one goal, and the benefit mostly vanished with several. In Keystone: Starts you on one habit and suggests a second only once the first is steady.",
+      "text": "Detailed plans helped with one goal, and the benefit mostly vanished with several. In Keystone: You leave with one plan, not a list.",
       "source": "Dalton & Spiller, 2012, Too much of a good thing",
       "url": "https://doi.org/10.1086/664500"
     },
     {
-      "text": "Step-counters given a tough goal plus two emergency skips a week bounced back the day after a miss 55% of the time, against 37% with no skips. In Keystone: Gives you two skips a week. A skip never counts as a miss.",
+      "text": "Step-counters given a tough goal plus two emergency skips a week bounced back the day after a miss 55% of the time, against 37% with no skips. In Keystone: Part of lesson three. Daily plans come with two skips a week.",
       "source": "Sharif & Shu, 2019, Nudging persistence after failure through emergency reserves",
       "url": "https://doi.org/10.1016/j.obhdp.2019.01.004"
     },
     {
-      "text": "Among 53 programmes tried on more than 60,000 gym members, the best one paid a tiny bonus for coming back after a missed workout, and raised visits by 27%. In Keystone: Marks the repetition after a miss as the one that matters most.",
+      "text": "Among 53 programmes tried on more than 60,000 gym members, the best one paid a tiny bonus for coming back after a missed workout, and raised visits by 27%. In Keystone: Behind “Restart small” in the casebook.",
       "source": "Milkman et al., 2021, Megastudies improve the impact of applied behavioural science",
       "url": "https://doi.org/10.1038/s41586-021-04128-4"
     },
     {
-      "text": "Among 2,508 employees, those paid to exercise at any time kept going better than those paid for one fixed window. In Keystone: Adds a second-chance moment later in the day, so missing the cue does not end the day.",
+      "text": "Among 2,508 employees, those paid to exercise at any time kept going better than those paid for one fixed window. In Keystone: Behind the “second chance” fix, a later moment to do it if the first one passes.",
       "source": "Beshears et al., 2021, Creating exercise habits using incentives",
       "url": "https://doi.org/10.1287/mnsc.2020.3706"
     },
     {
-      "text": "Keeping page-turner audiobooks at the gym raised early visits by 51%. The effect faded over the weeks. In Keystone: Offers a pairing when wanting it is the problem, then plans to take it away.",
+      "text": "Keeping page-turner audiobooks at the gym raised early visits by 51%. The effect faded over the weeks. In Keystone: A fix you can try in the casebook, and part of your plan if wanting it is the problem.",
       "source": "Milkman, Minson & Volpp, 2014, Holding the Hunger Games hostage at the gym",
       "url": "https://doi.org/10.1287/mnsc.2013.1784"
     },
@@ -132,16 +154,31 @@
       "url": "https://doi.org/10.3389/fpsyg.2021.565202"
     },
     {
-      "text": "Four short questions track how automatic a behaviour feels. In Keystone: Asked weekly to correct the engine’s estimate of you. Questions used under CC BY 2.0.",
+      "text": "People learned which of four keys went with four symbols, then two were swapped. After about 4,000 tries over four days, the old answer still slipped out when they had to be fast. With plenty of time to think, it did not. In Keystone: The first lesson is a two-minute version of this experiment.",
+      "source": "Hardwick et al., 2019, Time-dependent competition between goal-directed and habitual response preparation",
+      "url": "https://doi.org/10.1038/s41562-019-0725-0"
+    },
+    {
+      "text": "Told not to think of a white bear, people still thought of it more than once a minute, and afterwards they thought of it more than people who had never held it back. Giving them a red Volkswagen to think of instead did not keep the bear away, but it removed that rebound. In Keystone: You try it yourself in the lesson on “don’t”.",
+      "source": "Wegner et al., 1987, Paradoxical effects of thought suppression",
+      "url": "https://doi.org/10.1037/0022-3514.53.1.5"
+    },
+    {
+      "text": "Four short questions track how automatic a behaviour feels. In Keystone: Your plan gives you the four questions, to ask yourself after a month. Used under CC BY 2.0.",
       "source": "Gardner et al., 2012, Self-Report Behavioural Automaticity Index",
       "url": "https://doi.org/10.1186/1479-5868-9-102"
     }
   ],
   "limits": [
     "It has not been tested with real people in a trial.",
-    "Some numbers, such as how much progress survives a change of cue, are estimates. They are listed on the Evidence page.",
-    "It sends no notifications. You can add the plan to your calendar.",
-    "Data lives in one browser. Moving to another device means downloading a backup and restoring it.",
-    "It is a planning tool, not treatment for addiction or mental illness."
+    "The people in the casebook are made up and follow my assumptions, so beating the engine is practice, not proof.",
+    "Some numbers, such as the extra cost of a long gap, are estimates. They are listed on the Evidence page.",
+    "The first game is far too short to form a real habit. It only shows the beginning of one.",
+    "It is for learning, not treatment for addiction or mental illness."
+  ],
+  "know": [
+    "A habit fires before you decide.",
+    "Missing one day costs almost nothing.",
+    "The 21-day rule is a myth. About 66 is typical."
   ]
 }

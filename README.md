@@ -1,27 +1,27 @@
-# Keystone, a habit architect
+# Keystone, a habit playground
 
-Say what you want to do, or stop doing. Keystone turns it into one if-then plan, picks a size you are likely to manage, and changes the plan from your daily check-ins.
+Learn how habits work by playing with them. Six short games, then a casebook of people whose habits keep failing.
 
-**Use it: https://amogh-code.github.io/keystone-habits/**
+**Play it: https://amogh-code.github.io/keystone-habits/**
 
 Built by Amogh Sai Krishnan. See [All my cool projects](https://amogh-code.github.io/).
 
-It is rules and probability. No AI model, no server, no account. Your data stays in your browser.
+It is not a tracker. It takes about half an hour, and you leave with one plan of your own. It runs on rules and probability: no AI model, no server, no account.
 
-## What the engine does
+## What is in it
 
-1. **Reads the goal** (`src/engine/parse.js`). Matches 36 habits to build and 16 to replace, spots amounts and frequency, tells “stop scrolling” from “stop skipping the gym”, and declines unsafe goals. Anything it does not know is built from your own words.
-2. **Plans** (`plan.js`). Scores each moment in your day on seven factors, estimates your odds for each size, and picks the biggest one near 80%. Habits you want to lose get a replacement, because plans worded “I will not” tend to backfire.
-3. **Estimates how automatic it is** (`model.js`). A Bayesian estimate over 61 learning speeds, following the published habit curve and corrected by four weekly questions.
-4. **Adapts** (`adapt.js`). Weighs nine causes for missed days, scores twelve possible changes, proposes one, then checks whether it helped. It grows the habit when it is easy and removes supports when it is strong.
+- **Six games** (`src/ui/lessons.js`): train your hands and then swap the rule, draw the habit curve, break a chain, find a hook, pick a starting size, and try not to think of a bear.
+- **The casebook** (`src/ui/casebook.js`): six people and any number of strangers, each failing for a hidden reason. You get five decisions. So does the engine.
+- **Your plan** (`src/ui/builder.js`): one if-then plan to take away.
+- **Evidence**: 20 studies, each drawn, each with its weak point.
 
-The arch shows the state: 25 stones span the habit curve, and the timber under it is the set of supports in use.
+## The engine
+
+`src/engine/` has no dependencies. `parse.js` reads a goal, `plan.js` builds the if-then plan, `model.js` estimates how automatic a habit is, `adapt.js` works out why it is failing and what to change, `sim.js` holds the made-up people, and `toys.js` holds the small models behind the games. The pictures are in `src/ui/pics.js` and `src/ui/arch.js`.
 
 ## Does it work?
 
-It has not been tested with real people in a trial. On 300 made-up people over 12 weeks, those people did the habit 74% of the time in weeks 5 to 12 with the engine, 70% with random changes at the same moments, and 63% with a fixed plan. They follow the same assumptions the engine was written with, so this checks the logic and nothing more.
-
-The 18 studies behind the rules, with the weak point of each, and the numbers I had to guess, are on the Evidence page and in `src/engine/evidence.js`.
+It has not been tested with real people. On 300 made-up people over 12 weeks, they did the habit 76% of the time in weeks 5 to 12 with the engine, 72% with random changes at the same moments, and 64% with a plan that never changed. They follow the same assumptions the engine was written with, so this checks the logic and nothing more.
 
 ## Run it
 
@@ -30,15 +30,13 @@ The 18 studies behind the rules, with the weak point of each, and the numbers I 
 ```
 npm install
 npm run build                      # writes docs/index.html
-npm test                           # engine and goal reading
+npm test                           # engine, goal reading, and the claims the games make
 npx playwright install chromium && npm run test:browser
 node test/simulate.mjs engine      # or random, or static
 ```
 
-Add `?today=2026-01-31` to the address to try the app on another date.
-
 ## Credits
 
-Code under the MIT licence. Fonts: Marcellus and Alegreya Sans, SIL Open Font License. The weekly questions are from the Self-Report Behavioural Automaticity Index (Gardner et al., 2012), CC BY 2.0.
+Code under the MIT licence. Fonts: Marcellus and Alegreya Sans, SIL Open Font License. The four questions on the plan page are from the Self-Report Behavioural Automaticity Index (Gardner et al., 2012), CC BY 2.0.
 
-Keystone is a planning tool, not treatment.
+Keystone is for learning, not treatment.

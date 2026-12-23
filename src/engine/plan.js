@@ -143,10 +143,10 @@ export function buildHabit(input, others = [], today) {
     };
     const best = Object.entries(pick.parts).filter(([k]) => k !== 'finish').sort((x, y) => y[1] / WEIGHTS[y[0]] - x[1] / WEIGHTS[x[0]]);
     say('cue', `${pick.label} beat ${rank.length - 1} other moment${rank.length === 2 ? '' : 's'} in your day. ${relText(pick.f.reliable)}${pick.f.room >= .95 ? ` and leaves enough room afterwards.` : `, although the time after it is tight.`}`, ['cue', 'after']);
-    if (b.whole) say('size', 'This one is never made smaller or bigger. Take exactly what was prescribed. Only the timing cue and reminders are mine to adjust.', []);
+    if (b.whole) say('size', 'This one is never made smaller or bigger. Take exactly what was prescribed. Only the timing cue and the reminder are part of this plan.', []);
     else {
       const goalTxt = rungs(b)[h.plan.goal].t;
-      say('size', size.rung < h.plan.goal ? `I put your odds of doing this on an ordinary day at about ${pct(size.odds[size.rung])}. For “${goalTxt}” they are nearer ${pct(size.odds[h.plan.goal])}. Start here and it will grow once it is steady.` : `You look ready for the full version, at about ${pct(size.odds[size.rung])} on an ordinary day.`, ['curve']);
+      say('size', size.rung < h.plan.goal ? `I put your odds of doing this on an ordinary day at about ${pct(size.odds[size.rung])}. For “${goalTxt}” they are nearer ${pct(size.odds[h.plan.goal])}. Start here, and go bigger once it feels easy.` : `You look ready for the full version, at about ${pct(size.odds[size.rung])} on an ordinary day.`, ['curve']);
     }
     // Supports are switched on by the specific way this person has failed before.
     const K = new Set(profile.killers || []), S = h.plan.supports;
@@ -156,11 +156,11 @@ export function buildHabit(input, others = [], today) {
     if ((K.has('time') || K.has('people')) && h.plan.backup) S.backup = h.plan.backup;
     if (S.reminder) say('reminder', K.has('forgot') ? 'You said you forget, so a reminder goes exactly where the cue happens.' : 'A visible reminder covers the first weeks, before the cue does the job itself.', ['cue']);
     if (S.prep) say('prep', K.has('kit') ? 'Missing kit stopped you before, so that gets settled ahead of time.' : 'This takes some effort to start, so everything is ready before the moment comes.', ['tired']);
-    if (S.reward) say('reward', 'Wanting to do it was the problem, so it comes paired with something you like. This tends to fade, so I plan to take it away later.', ['bundle']);
+    if (S.reward) say('reward', 'Wanting to do it was the problem, so it comes paired with something you like. This tends to fade, so expect to drop it after a few weeks.', ['bundle']);
     if (S.backup) say('backup', `Your days get interrupted, so there is a second chance after ${after(S.backup)}.`, ['flex']);
     [...K].filter(k => k !== 'kit').slice(0, 2).forEach(k => h.plan.coping.push(coping(k, h)));
     if (!h.plan.coping.length) h.plan.coping.push(coping('tired', h));
-    if (h.plan.reserve) say('reserve', `You get ${h.plan.reserve} skip${h.plan.reserve > 1 ? 's' : ''} a week. A skip is not a miss. People given a few recovered from bad days more often.`, ['reserve']);
+    if (h.plan.reserve) say('reserve', `Allow yourself ${h.plan.reserve} skip${h.plan.reserve > 1 ? 's' : ''} a week. A skip is not a miss. People given a few recovered from bad days more often.`, ['reserve']);
   }
   say('coping', 'You named what gets in the way, so it has its own plan.', ['woop']);
   h.reasons = reasons; h.plan.since = 0;

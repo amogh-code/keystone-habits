@@ -4,7 +4,9 @@ import { EVIDENCE } from '../src/engine/evidence.js';
 import { buildHabit, rankAnchors, sentence, rungs, pickRung, coping } from '../src/engine/plan.js';
 import { automaticity, forecast, success, probBetter, addDays, weakDay, FULL } from '../src/engine/model.js';
 import { think, accept, record, diagnose, rankFixes, skipsLeft, FIXES, todayRung, decline } from '../src/engine/adapt.js';
-import { PEOPLE, simulate, randomPerson } from '../src/engine/sim.js';
+import { CASES, simulate, randomPerson, randomCase, playCase, engineChoice, Life, options } from '../src/engine/sim.js';
+import { chainA, block, chainWorst, HUNDRED, HOOKS, sizeRun } from '../src/engine/toys.js';
+import { FIG, ICONS } from '../src/ui/pics.js';
 
 const D0 = '2026-01-05';
 const prof = (o = {}) => ({ anchors: ['wake', 'brusham', 'breakfast', 'lunch', 'gethome', 'dinner', 'brushpm'].map(id => ({ id, time: anchorById(id).time, reg: .9 })), chrono: 'neutral', confidence: 7, freq: 0, enjoy: 3, killers: ['tired'], pleasure: 'a podcast', ...o });
@@ -66,5 +68,13 @@ test('editing a past day replaces it', () => { const h = mk(); feed(h, '..x'); r
 test('a habit survives being saved and loaded at any point', () => { const h = mk(); feed(h, '..x.xx'); const g = JSON.parse(JSON.stringify(h)); assert.deepEqual(think(g).auto.mean, think(h).auto.mean); assert.deepEqual(think(g).proposal && JSON.stringify(think(g).proposal), think(h).proposal && JSON.stringify(think(h).proposal)); });
 
 test('break habits: strong habits lean on surroundings', () => { const h = mk('scroll', { strength: 7, cue: 'inbed', fn: 'winding' }); assert.ok(h.plan.supports.barrier); assert.match(h.reasons.find(r => r.part === 'barrier').text, /surroundings/); const t = feed(h, '.x.xx'); assert.equal(t.proposal.kind, 'barrier'); });
-test('demo people finish, and do better than with a fixed plan', () => { for (const k in PEOPLE) { const a = simulate(PEOPLE[k]), b = simulate(PEOPLE[k], { policy: 'static' }); assert.ok(a.h.done, k); assert.ok(a.late > b.late, k); } });
+const avg = (P, how) => { let t = 0; for (let l = 1; l <= 20; l++) t += playCase(P, how, l).late; return t / 20; };
+test('in every case the engine clearly beats doing nothing', () => { for (const P of CASES) assert.ok(avg(P, engineChoice) > avg(P, () => null) + .08, P.id); });
+test('a second chance always comes after the cue', () => { for (const P of [...CASES, ...Array.from({ length: 30 }, (_, i) => randomCase(i + 1))]) { const L = new Life(P); for (let i = 0; i < 14; i++) L.day(); const h = L.h, o = options(h).find(x => x.id === 'backup'), at = id => h.profile.anchors.find(a => a.id === id).time; if (o) { o.set(h); assert.ok(at(h.plan.supports.backup) > at(h.plan.anchor), P.id); } } });
+test('the lessons say what the models say', () => {
+  const full = chainA([]), spread = chainA(Array.from({ length: 10 }, (_, k) => 3 + k * 6)); assert.ok(full - chainA([30]) < .01, 'one miss'); assert.ok(chainWorst().a < spread - .05, 'long gaps hurt more'); assert.equal(chainWorst().from, 56);
+  assert.ok(HUNDRED.filter(d => d <= 21).length < 10, '21 days'); for (const H of HOOKS) assert.equal(rankAnchors(byId(H.behaviour), H.profile, H.min)[0].id, H.answer, H.name);
+  const grow = sizeRun(2, true), big = sizeRun(30), tiny = sizeRun(2); assert.ok(grow.min >= big.min && grow.A > big.A + .1 && grow.min > tiny.min * 3, 'start small, then grow');
+});
+test('every study has a drawing, and every fix, cause and moment has an icon', () => { for (const k in EVIDENCE) assert.ok(FIG[k], k); for (const k of [...Object.keys(FIXES), 'forgot', 'nocue', 'time', 'tired', 'mood', 'kit', 'away', 'slip', 'size', 'clash', ...ANCHORS.map(a => a.id).filter(i => !i.startsWith('prayer'))]) assert.ok(ICONS[k], k); });
 test('across 60 made-up people the engine beats leaving the plan alone', () => { let e = 0, s = 0; for (let i = 1; i <= 60; i++) { e += simulate(randomPerson(i)).late; s += simulate(randomPerson(i), { policy: 'static' }).late; } assert.ok(e / 60 > s / 60 + .05, `${e / 60} ${s / 60}`); });

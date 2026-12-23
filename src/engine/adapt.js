@@ -33,9 +33,10 @@ const FROM_KILLER = { forgot: { memory: 1.8 }, time: { clash: 1.6, size: 1.3 }, 
 export function diagnose(h) {
   const lp = {}; for (const c of CK) lp[c] = Math.log(PRIOR[c]);
   for (const k of h.profile.killers || []) for (const c in FROM_KILLER[k] || {}) lp[c] += Math.log(FROM_KILLER[k][c]);
-  const ops = h.log.filter(isOpp), clues = [];
+  const ops = h.log.filter(isOpp), clues = [], cut = h.log[(h.plan.since || 0)]?.d || (h.plan.since ? '9' : '');
   ops.forEach((e, i) => {
-    const w = .92 ** (ops.length - 1 - i);
+    // Days before the last change say less about what is wrong now.
+    const w = .92 ** (ops.length - 1 - i) * (e.d < cut ? .45 : 1);
     if (e.r === 'miss' && e.why && LIK[e.why]) CK.forEach((c, j) => lp[c] += w * Math.log(LIK[e.why][j] / .12));
     if (isDone(e) && e.effort >= 4) { lp.size += .3 * w; lp.energy += .12 * w; }
     if (isDone(e) && e.effort && e.effort <= 2) lp.size -= .18 * w;
@@ -80,7 +81,7 @@ function available(h, dx, auto) {
     add('shrink', () => h.plan.rung > 0 && !h.behaviour.whole && { set: x => { x.plan.rung--; }, say: `Go down to “${rungs(h.behaviour)[h.plan.rung - 1].t}”. It still counts, and the link between cue and action is what you are building.` });
     add('prep', () => !S.prep && h.behaviour.prep && { set: x => x.plan.supports.prep = x.behaviour.prep, say: `${h.behaviour.prep}.` });
     add('reward', () => !S.reward && h.profile.pleasure && { set: x => x.plan.supports.reward = rewardText(x.behaviour, x.profile.pleasure), say: `${rewardText(h.behaviour, h.profile.pleasure)}.` });
-    add('backup', () => !S.backup && h.plan.backup && { set: x => x.plan.supports.backup = x.plan.backup, say: `If the first moment passes, do it after ${after(h.plan.backup)}.` });
+    add('backup', () => { const b = !S.backup && secondChance(h); return b && { set: x => { x.plan.backup = b; x.plan.supports.backup = b; }, say: `If the first moment passes, do it after ${after(b)}.` }; });
     add('weekday', () => dx.weak && h.plan.weekday?.[dx.weak.day] === undefined && { set: x => (x.plan.weekday ??= {})[dx.weak.day] = 0, say: `On ${DAYS[dx.weak.day]}s, only “${rungs(h.behaviour)[0].t}”. Other days stay as they are.` });
   } else {
     add('barrier', () => { const i = h.behaviour.barriers.indexOf(S.barrier), n = h.behaviour.barriers[i + 1]; return n && { set: x => x.plan.supports.barrier = n, say: `${n}. Your surroundings start the habit, so change them first.` }; });
@@ -104,11 +105,17 @@ function adjusted(h, dx) { // what the log says about the day overrides what the
 }
 const misses = h => { let n = 0; for (let i = h.log.length - 1; i >= 0; i--) { const e = h.log[i]; if (e.r === 'miss') n++; else if (isDone(e)) break; } return n; };
 
+// A second chance only makes sense later than the cue. The cue may have moved since the plan was written.
+export function secondChance(h) {
+  const all = h.profile.anchors, now = all.find(a => a.id === h.plan.anchor); if (!now) return null;
+  const later = all.filter(a => a.time > now.time);
+  return (later.find(a => a.id === h.plan.backup) || later.sort((a, b) => b.reg - a.reg)[0])?.id || null;
+}
 export function rankFixes(h, dx = diagnose(h), auto = automaticity(h)) {
   const av = available(h, dx, auto);
   return Object.entries(av).map(([id, v]) => {
     const F = FIXES[id]; let gain = 0; for (const c in F.eff) gain += dx.p[c] * F.eff[c];
-    const learned = h.learned[id] ?? 1; const cost = F.cost + (id === 'anchor' ? .3 * auto.mean : id === 'swap' ? .15 * auto.mean : 0);
+    const learned = h.learned[id] ?? 1; const cost = F.cost + (id === 'anchor' ? .3 * auto.mean + .1 * (h.plan.tried?.length || 0) : id === 'swap' ? .15 * auto.mean : 0);
     return { id, label: F.label, gain: gain * learned, cost, u: gain * learned - cost, ev: F.ev, ...v };
   }).sort((a, b) => b.u - a.u);
 }
@@ -193,6 +200,8 @@ export function accept(h, prop, today) {
   h.events.push({ d: today, kind: 'change', text: `${prop.label}. ${prop.text}` });
   return true;
 }
+// Make one change directly, without the experiment bookkeeping. The casebook uses this.
+export function apply(h, id) { const f = rankFixes(h).find(x => x.id === id); if (!f) return false; f.set(h); h.plan.since = h.log.length; return true; }
 export function decline(h, prop) {
   (h.declined ??= []).push(prop.id); h.learned[prop.kind] = clamp((h.learned[prop.kind] ?? 1) * .5, .15, 1.8); h.plan.since = h.log.length;
   h.events.push({ d: h.log[h.log.length - 1]?.d, kind: 'declined', text: `You kept things as they were instead of: ${lower(prop.label)}.` });
